@@ -1541,7 +1541,23 @@ html.bio-open { overflow: hidden; }
   border-top: 1px solid var(--border);
 }
 
-.demo-head { margin-bottom: 32px; }
+.demo-switch {
+  display: inline-flex;
+  margin-bottom: 16px;
+  border: 1px solid var(--border-strong);
+}
+.demo-switch button {
+  padding: 10px 16px;
+  border: 0;
+  background: var(--panel);
+  color: var(--text);
+  font: 600 12px/1.35 var(--font-mono);
+  cursor: pointer;
+}
+.demo-switch button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.demo-switch button:hover { box-shadow: inset 0 -2px var(--blue-dim); }
+.demo-switch button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; z-index: 1; }
+.demo-head { margin-bottom: 16px; }
 .demo-head h2 {
   margin: 0 0 8px;
   font-size: clamp(1.15rem, 2vw, 1.5rem);
@@ -2225,7 +2241,24 @@ code,
   object-fit: cover;
 }
 
-/* Stealth note under the preview: pre-seed raise + route to the founders. */
+.demo-alpha-link { color: var(--text); text-underline-offset: 3px; }
+
+/* A stepped pixel dissolve reveals the archive footage. */
+@media (prefers-reduced-motion: no-preference) {
+  .show-recorder .demo-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-conic-gradient(#04050a 0 25%, transparent 0 50%) 0 0 / 6px 6px;
+    animation: recorder-dither 420ms steps(6, end) both;
+  }
+  @keyframes recorder-dither {
+    from { background-color: #04050a; opacity: 1; }
+    45% { background-color: transparent; opacity: 1; }
+    to { background-color: transparent; opacity: 0; }
+  }
+}
 .demo-raise {
   display: flex;
   flex-wrap: wrap;
@@ -2283,9 +2316,7 @@ code,
 }
 .demo-expand:focus-visible { outline: 1px solid var(--blue); outline-offset: -1px; }
 
-/* ── demo lightbox ─────────────────────────────────────────────────────────────
-   Same modal pattern as .bio-dialog. The card is 16:9 and as large as fits:
-   the viewport's width, or its height less room for the close button above. */
+/* Expanded demo with room for the selector, caption and player controls. */
 .demo-lightbox {
   width: fit-content;
   height: fit-content;
@@ -2304,22 +2335,17 @@ code,
 .demo-lightbox[open] .demo-lightbox-card { animation: bio-in 0.22s ease-out; }
 .demo-lightbox-card {
   position: relative;
-  width: min(calc(100vw - 32px), calc((100vh - 112px) * 16 / 9));
-  width: min(calc(100vw - 32px), calc((100dvh - 112px) * 16 / 9));
-  aspect-ratio: 16 / 9;
-  border: 1px solid var(--border-strong);
-  background: #04050a;
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+  width: min(calc(100vw - 32px), calc(145vh - 210px));
+  width: min(calc(100vw - 32px), calc(145dvh - 210px));
+  background: var(--bg);
 }
-.demo-lightbox-video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
+.demo-lightbox .demo-expand { display: none; }
+.demo-lightbox .demo-video { object-fit: contain; }
+.demo-lightbox .demo-head p { color: var(--text); }
+.demo-lightbox .demo-switch { margin-bottom: 8px; }
 .demo-lightbox-close {
   position: absolute;
-  top: -44px;
+  top: 0;
   right: 0;
   margin: 0;
   background: rgba(4, 5, 10, 0.72);

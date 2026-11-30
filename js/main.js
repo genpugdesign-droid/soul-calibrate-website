@@ -537,55 +537,76 @@ if (deckToggle) {
   });
 })();
 
-// ---------- demo lightbox ----------
-// The demo frame opens the same footage large, picking up from the frame the
-// inline clip was on and handing that frame back when it closes. The inline
-// clip is paused meanwhile so only one copy decodes. Without <dialog> (older
-// Safari), the frame asks the inline video for native full screen instead.
-(function demoLightbox() {
-  const trigger = document.getElementById('demo-expand');
-  const inline = document.querySelector('.demo-video');
-  const dialog = document.getElementById('demo-lightbox');
-  const big = document.getElementById('demo-lightbox-video');
-  if (!trigger || !inline) return;
+// ---------- demo selector and expanded player ----------
+(function demoPlayer() {
+  const player = document.getElementById('demo-player');
+  if (!player) return;
 
-  if (!dialog || !big || typeof dialog.showModal !== 'function') {
+  const video = player.querySelector('video');
+  const title = document.getElementById('demo-title');
+  const caption = document.getElementById('demo-caption');
+  const buttons = player.querySelectorAll('[data-demo]');
+  const clips = {
+    app: {
+      src: video.getAttribute('src'),
+      poster: video.getAttribute('poster'),
+      title: title.textContent,
+      caption: caption.textContent
+    },
+    recorder: {
+      src: 'assets/video/magi-demo.mp4',
+      poster: 'assets/img/magi-demo-poster.jpg',
+      title: 'The first records on silicon',
+      caption: 'Our original recorder, running on a monitor beside the mat.'
+    }
+  };
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      const clip = clips[button.dataset.demo];
+      for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
+      title.textContent = clip.title;
+      caption.textContent = clip.caption;
+      player.classList.toggle('show-recorder', button.dataset.demo === 'recorder');
+      video.poster = clip.poster;
+      video.src = clip.src;
+      video.play().catch(() => {});
+    });
+  }
+
+  const home = document.getElementById('demo-home');
+  const trigger = document.getElementById('demo-expand');
+  const dialog = document.getElementById('demo-lightbox');
+  const expanded = document.getElementById('demo-expanded');
+  const close = document.getElementById('demo-lightbox-close');
+  if (typeof dialog.showModal !== 'function') {
     trigger.addEventListener('click', () => {
-      if (inline.webkitEnterFullscreen) inline.webkitEnterFullscreen();
-      else if (inline.requestFullscreen) inline.requestFullscreen().catch(() => {});
+      if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+      else if (video.requestFullscreen) video.requestFullscreen().catch(() => {});
     });
     return;
   }
 
-  const root = document.documentElement;
-  const seek = (video, t) => {
-    // Safari ignores a currentTime set before metadata, so wait for it
-    if (video.readyState >= HTMLMediaElement.HAVE_METADATA) video.currentTime = t;
-    else video.addEventListener('loadedmetadata', () => { video.currentTime = t; }, { once: true });
-  };
-
+  // Move the same player so the selected clip and playback position follow it.
   trigger.addEventListener('click', () => {
-    if (!big.getAttribute('src')) {
-      big.src = inline.currentSrc || inline.querySelector('source').src;
-    }
-    seek(big, inline.currentTime);
-    inline.pause();
-    root.classList.add('demo-open');
+    home.style.minHeight = home.offsetHeight + 'px';
+    expanded.append(player);
+    video.controls = true;
+    document.documentElement.classList.add('demo-open');
     dialog.showModal();
-    big.play().catch(() => { /* the controls are there to start it by hand */ });
-    document.getElementById('demo-lightbox-close').focus();
+    video.play().catch(() => {});
+    close.focus();
   });
 
-  document.getElementById('demo-lightbox-close').addEventListener('click', () => dialog.close());
-  // a click that lands on the dialog itself, not the card, is the backdrop
-  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => {
-    big.pause();
-    // hand the frame back only if the big copy got as far as showing one;
-    // otherwise its currentTime is 0 and the inline clip would rewind
-    if (big.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) seek(inline, big.currentTime);
-    inline.play().catch(() => {});
-    root.classList.remove('demo-open');
+    home.append(player);
+    home.style.minHeight = '';
+    video.controls = false;
+    document.documentElement.classList.remove('demo-open');
+    video.play().catch(() => {});
     trigger.focus({ preventScroll: true });
   });
 })();
