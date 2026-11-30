@@ -24,10 +24,36 @@
     clean();
   });
 
-  // Arriving from another page (/#demo from /shop, an old shared link): let the
-  // browser land on the section, then drop the hash.
+  // Arriving on a shared link (magivision.io/#demo, or /#demo from /shop):
+  // put the visitor straight on the section, with no glide down from the top.
+  // The browser's own fragment jump runs smooth-scrolled from y=0 and some
+  // browsers drop it once the hash is removed, so the landing is done here,
+  // repeated while images, video and fonts settle the layout, and stops the
+  // moment the visitor scrolls on their own.
   if (location.hash) {
-    if (document.readyState === 'complete') clean();
-    else window.addEventListener('load', () => setTimeout(clean, 0), { once: true });
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!target) return;
+    const root = document.documentElement;
+    let userMoved = false;
+    const stop = () => { userMoved = true; };
+    for (const type of ['wheel', 'touchstart', 'keydown', 'mousedown']) {
+      window.addEventListener(type, stop, { once: true, passive: true });
+    }
+    const land = () => {
+      if (userMoved) return;
+      const prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      target.scrollIntoView({ block: 'start' });
+      root.style.scrollBehavior = prev;
+    };
+    land();
+    requestAnimationFrame(land);
+    const settle = () => {
+      land();
+      setTimeout(land, 400);
+      setTimeout(() => { land(); clean(); }, 1200);
+    };
+    if (document.readyState === 'complete') settle();
+    else window.addEventListener('load', settle, { once: true });
   }
 })();
