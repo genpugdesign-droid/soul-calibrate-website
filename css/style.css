@@ -1548,7 +1548,9 @@ html.bio-open { overflow: hidden; }
   font-weight: 600;
   color: var(--text);
 }
-.demo-head p { margin: 0; color: var(--text-dim); font-size: 0.9rem; max-width: 66ch; }
+/* Runs the full width of the preview frame below it; wraps only when the
+   column is narrower than the line. */
+.demo-head p { margin: 0; color: var(--text-dim); font-size: 0.9rem; max-width: none; text-wrap: pretty; }
 
 .hud-app {
   --hud-line: rgba(255, 255, 255, 0.1);
