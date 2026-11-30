@@ -2671,3 +2671,7 @@ html.demo-open { overflow: hidden; }
 @media (max-width: 640px) {
   .try-cta-btn { padding: 12px 18px; font-size: 12px; letter-spacing: 0.1em; }
 }
+
+/* Sections take focus after a section-link jump (js/clean-anchors.js) so
+   keyboard users continue from there; no ring on the whole section. */
+section[tabindex="-1"]:focus { outline: none; }
