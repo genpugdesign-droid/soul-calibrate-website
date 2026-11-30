@@ -2,12 +2,11 @@
    eight static cuts: fewer requests, and weight becomes a continuous axis the
    design can interpolate instead of four fixed steps.
 
-   `font-display: swap` matters more than usual here — this is a 777KB TTF (no
-   fontTools on hand to build a woff2, which would cut it by roughly two
-   thirds), so the page must render in the fallback rather than block on it. */
+   WOFF2 keeps the complete variable face compressed for delivery.
+   `font-display: swap` lets text appear while the font loads. */
 @font-face {
   font-family: 'Unbounded';
-  src: url('../assets/fonts/Unbounded-Variable.ttf') format('truetype-variations');
+  src: url('../assets/fonts/Unbounded-Variable.woff2') format('woff2');
   font-weight: 200 900;
   font-style: normal;
   font-display: swap;
