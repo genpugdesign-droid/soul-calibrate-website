@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261129c">
+<link rel="stylesheet" href="css/style.css?v=20261130-demo">
 <link rel="stylesheet" href="css/header-pill.css?v=20261122a">
 </head>
 <body>
@@ -116,14 +116,13 @@
            the lockup's own caption rather than as unrelated corner copy.
            main.js types it out once the page has loaded. -->
       <p class="hero-sub" id="hero-sub">&gt; <span class="hl">Grappling Software</span> providing machine verification of human energy.<span class="cursor">_</span></p>
-      <!-- Call to action v1 (2026-11-06): early access by email; scripts/cta_v2_switch.sh swaps in the app link -->
       <div class="try-cta" id="try-cta">
         <span class="try-cta-kicker">// gym owners &amp; content creators</span>
-        <a class="try-cta-btn" href="#contact">
-          <span class="try-cta-text">REQUEST EARLY ACCESS</span>
-          <span class="try-cta-arrow" aria-hidden="true">&darr;</span>
+        <a class="try-cta-btn" href="https://app.magivision.io/">
+          <span class="try-cta-text">JOIN THE ALPHA</span>
+          <span class="try-cta-arrow" aria-hidden="true">&rarr;</span>
         </a>
-        <span class="try-cta-note">upload a round, get your clips &middot; email us and we'll set you up</span>
+        <span class="try-cta-note">upload a round, review the moments, and keep your clips</span>
       </div>
     </div>
 
@@ -236,13 +235,13 @@
                 <div class="member-text">
                   <h3>Shaker Zaman</h3>
                   <p class="member-role">CEO, Founder &mdash; Operations &amp; Engineering</p>
-                  <p class="member-bio">Formerly Head of Operations at a Khosla-backed AI infrastructure company, where he ran compliance, legal, go-to-market, recruiting and developer tooling &mdash; every function a startup needs before it can afford to hire for them &mdash; including the compliance behind a federal research contract. Most of his counterparts were YC and seed-stage teams, so he learned that end of the market by working alongside it. He competes in judo and jiu-jitsu, with gold medals in both.</p>
+                  <p class="member-bio">Formerly Head of Operations at a Khosla-backed AI infrastructure company, where he ran compliance, legal, go-to-market, recruiting and developer tooling, every function a startup needs before it can afford to hire for them, including the compliance behind a federal research contract. Most of his counterparts were YC and seed-stage teams, so he learned that end of the market by working alongside it. He competes in judo and jiu-jitsu, with gold medals in both.</p>
                   <p class="member-links">
                     <a href="https://www.linkedin.com/in/shaker-zaman-a8656416b/" target="_blank" rel="noopener" aria-label="Shaker Zaman LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.83v1.5h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13v5.43h-4v-4.82c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.9h-4z"/></svg></a>
                   </p>
                   <button class="member-open" type="button" aria-haspopup="dialog">Read full bio <span class="member-open-arrow" aria-hidden="true">&rarr;</span></button>
                   <template class="member-more">
-                    <p>Shaker Zaman was Head of Operations at a Khosla-backed AI infrastructure company, where he held compliance, legal, go-to-market, recruiting and developer tooling at the same time &mdash; every function a startup needs before it can afford to hire someone to run them. That included the administrative and compliance work behind a federal research contract, and a daily counterpart list made up mostly of YC and seed-stage teams, which is how he came to know that end of the market: by working alongside it rather than studying it.</p>
+                    <p>Shaker Zaman was Head of Operations at a Khosla-backed AI infrastructure company, where he held compliance, legal, go-to-market, recruiting and developer tooling at the same time, every function a startup needs before it can afford to hire someone to run them. That included the administrative and compliance work behind a federal research contract, and a daily counterpart list made up mostly of YC and seed-stage teams, which is how he came to know that end of the market: by working alongside it rather than studying it.</p>
                     <p>At Magi Vision he is founder and engineer at once. He builds the capture and analysis system the team runs on capture days and trains and competes in the sport it is built for, with gold medals in judo and jiu-jitsu.</p>
                     <ul class="bio-gallery">
                       <li><img src="assets/img/team/shaker-stleger-torres.jpg" alt="Shaker Zaman with Garry St. Leger and JT Torres" loading="lazy"><p class="bio-gallery-caption">With Garry St. Leger and ADCC World Champion JT Torres</p></li>
@@ -311,31 +310,30 @@
   </section>
 
   <section class="demo" id="demo" data-header-tone="ink">
-    <div class="demo-head">
-      <span class="card-tag tag-blue">// PREVIEW</span>
-      <h2>WE ARE IN STEALTH</h2>
-      <p>Magi Vision is still in stealth. What you see here is the working build, blurred on purpose
-        until we are ready to say more.</p>
-    </div>
-
-    <div class="demo-frame" id="demo-frame">
-      <video class="demo-video" autoplay muted loop playsinline preload="metadata"
-             poster="assets/img/magi-preview-poster.jpg" width="1920" height="1080"
-             aria-label="A blurred preview of the magi build on a laptop and a phone">
-        <source src="assets/video/magi-preview.mp4" type="video/mp4">
-      </video>
-      <!-- Opens the demo in #demo-lightbox. The whole frame is the target; the
-           chip is the visible cue. -->
-      <button class="demo-expand" id="demo-expand" type="button" aria-haspopup="dialog" aria-label="Watch the preview full screen">
-        <span class="demo-expand-chip" aria-hidden="true">[ &#10530; full screen ]</span>
-      </button>
+    <div id="demo-home">
+      <div id="demo-player">
+        <div class="demo-switch" role="group" aria-label="Choose a demo">
+          <button type="button" aria-pressed="true" data-demo="app">Web app</button>
+          <button type="button" aria-pressed="false" data-demo="recorder">Original recorder</button>
+        </div>
+        <div class="demo-head" aria-live="polite" aria-atomic="true">
+          <h2 id="demo-title">Inside the web app</h2>
+          <p id="demo-caption">Our alpha interface coaches use to review a round and track student development. Further Iterations underway.</p>
+        </div>
+        <div class="demo-frame" id="demo-frame">
+          <video class="demo-video" autoplay muted loop playsinline preload="metadata"
+                 poster="assets/img/magi-preview-poster.jpg" width="1920" height="1080"
+                 aria-labelledby="demo-title" aria-describedby="demo-caption" src="assets/video/magi-preview.mp4"></video>
+          <button class="demo-expand" id="demo-expand" type="button" aria-haspopup="dialog" aria-label="Expand the selected demo">
+            <span class="demo-expand-chip" aria-hidden="true">[ &#10530; full screen ]</span>
+          </button>
+        </div>
+      </div>
     </div>
 
     <div class="demo-raise">
-      <span class="contact-kicker">// PRE-SEED</span>
-      <p>We are raising our pre-seed round. If you are interested and would like to know more about
-        what we are building, get in touch with the founders.</p>
-      <a class="demo-raise-cta" href="#contact">Contact us <span aria-hidden="true">&rarr;</span></a>
+      <p><a class="demo-alpha-link" href="https://app.magivision.io/">Sign up for the alpha</a> to review your own rounds. For gym pilots or our pre-seed round, get in touch.</p>
+      <a class="demo-raise-cta" href="mailto:shaker@magivision.io?cc=gpug@magivision.io">Email the founders <span aria-hidden="true">&nearr;</span></a>
     </div>
 
   </section>
@@ -426,19 +424,14 @@
   </div>
 </dialog>
 
-<!-- The demo, large. Its <video> gets its src only when opened, so the page
-     never downloads the clip twice, and it has controls so it can be paused,
-     scrubbed, or taken fully full screen from there. -->
-<dialog class="demo-lightbox" id="demo-lightbox" aria-label="magi preview">
+<dialog class="demo-lightbox" id="demo-lightbox" aria-label="Magi Vision demos">
   <div class="demo-lightbox-card">
-    <button class="bio-close demo-lightbox-close" id="demo-lightbox-close" type="button" aria-label="Close">&times;</button>
-    <video class="demo-lightbox-video" id="demo-lightbox-video" muted loop playsinline controls preload="none"
-           poster="assets/img/magi-preview-poster.jpg"
-           aria-label="A blurred preview of the magi build on a laptop and a phone"></video>
+    <button class="bio-close demo-lightbox-close" id="demo-lightbox-close" type="button" aria-label="Close demo">&times;</button>
+    <div id="demo-expanded"></div>
   </div>
 </dialog>
 
-<script src="js/main.js?v=20261119c"></script>
+<script src="js/main.js?v=20261130-demo"></script>
 <script src="js/header-pill.js?v=20260927b"></script>
 <script src="js/clean-anchors.js?v=20261129a"></script>
 </body>
