@@ -60,6 +60,10 @@ function sizeAsciiGrid() {
   asciiRows = Math.ceil(asciiEl.clientHeight / charH) + 1;
 }
 
+const asciiReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let asciiVisible = false;
+let asciiTimer = null;
+
 function renderAsciiFrame() {
   let out = '';
   for (let r = 0; r < asciiRows; r++) {
@@ -76,7 +80,21 @@ function renderAsciiFrame() {
 
 sizeAsciiGrid();
 window.addEventListener('resize', sizeAsciiGrid, { passive: true });
-setInterval(renderAsciiFrame, 120);
+function updateAsciiAnimation() {
+  clearInterval(asciiTimer);
+  asciiTimer = null;
+  if (!asciiVisible || document.hidden) return;
+  renderAsciiFrame();
+  if (!asciiReducedMotion.matches) asciiTimer = setInterval(renderAsciiFrame, 120);
+}
+
+const asciiObserver = new IntersectionObserver(([entry]) => {
+  asciiVisible = entry.isIntersecting;
+  updateAsciiAnimation();
+});
+asciiObserver.observe(asciiEl);
+document.addEventListener('visibilitychange', updateAsciiAnimation);
+asciiReducedMotion.addEventListener('change', updateAsciiAnimation);
 
 // Scroll-scrubbed video: maps scroll progress through .deck-section to
 // video.currentTime. The ascii-static layer stays running behind it — only

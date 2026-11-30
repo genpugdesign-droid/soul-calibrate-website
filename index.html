@@ -27,7 +27,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261130-demo">
+<link rel="preload" href="assets/fonts/Unbounded-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=20261130-perf">
 <link rel="stylesheet" href="css/header-pill.css?v=20261122a">
 </head>
 <body>
@@ -109,7 +110,7 @@
       <canvas class="hero-mark-canvas" id="hero-mark-canvas" aria-hidden="true"></canvas>
       <!-- Touch fallback: a pre-keyed still of the mark, shown only if the clip
            never yields a usable frame. See heroMark() in main.js. -->
-      <img class="hero-mark-still" src="assets/img/magi-mark-still.png" alt="" aria-hidden="true" width="1440" height="540">
+      <img class="hero-mark-still" src="assets/img/magi-mark-still.webp" alt="" aria-hidden="true" width="1440" height="540">
     </h1>
 
       <!-- Directly under the lockup and centred on it, so the claim reads as
@@ -154,7 +155,7 @@
       <canvas class="bg-canvas" id="bg-canvas" aria-hidden="true"></canvas>
       <!-- Touch fallback: a keyed still of the throw, shown only if the clip
            never decodes (Low Power Mode, Data Saver). See deckBackdrop(). -->
-      <img class="bg-still" src="assets/img/throw-still.png" alt="" aria-hidden="true" loading="lazy">
+      <img class="bg-still" src="assets/img/throw-still.webp" alt="" aria-hidden="true" loading="lazy">
       <button class="deck-toggle" id="deck-toggle" type="button" aria-expanded="true" aria-controls="cards-col">[ &raquo; ]</button>
       <div class="video-cursor" id="video-cursor" aria-hidden="true">UCHI-MATA!</div>
       <div class="video-placeholder" id="video-placeholder">
@@ -231,7 +232,7 @@
             </div>
             <ul class="team-list">
               <li class="member">
-                <span class="member-shot-wrap"><img class="member-shot" src="assets/img/shaker.jpg" alt="Shaker Zaman"></span>
+                <span class="member-shot-wrap"><img class="member-shot" src="assets/img/shaker.jpg" loading="lazy" decoding="async" alt="Shaker Zaman"></span>
                 <div class="member-text">
                   <h3>Shaker Zaman</h3>
                   <p class="member-role">CEO, Founder &mdash; Operations &amp; Engineering</p>
@@ -252,7 +253,7 @@
                 </div>
               </li>
               <li class="member">
-                <span class="member-shot-wrap"><img class="member-shot" src="assets/img/genevieve.png" alt="Genevieve Puglissi"></span>
+                <span class="member-shot-wrap"><img class="member-shot" src="assets/img/genevieve.png" loading="lazy" decoding="async" alt="Genevieve Puglissi"></span>
                 <div class="member-text">
                   <h3>Genevieve Puglissi</h3>
                   <p class="member-role">CXO, Co-Founder &mdash; Design &amp; Product</p>
@@ -279,7 +280,7 @@
                 </div>
               </li>
               <li class="member">
-                <span class="member-shot-wrap"><img class="member-shot" src="assets/img/maria.jpg" alt="Maria Galanty"></span>
+                <span class="member-shot-wrap"><img class="member-shot" src="assets/img/maria.jpg" loading="lazy" decoding="async" alt="Maria Galanty"></span>
                 <div class="member-text">
                   <h3>Maria Galanty</h3>
                   <p class="member-role">AI Engineering Intern &mdash; Fordham Computer Science &rsquo;28</p>
@@ -347,21 +348,21 @@
     <ul class="dojo-row">
       <li class="dojo">
         <a href="https://kanomartialartsnyc.com/" target="_blank" rel="noopener noreferrer">
-          <span class="dojo-badge"><img src="assets/img/kano.png" alt="Kano Martial Arts"></span>
+          <span class="dojo-badge"><img src="assets/img/kano.png" loading="lazy" decoding="async" alt="Kano Martial Arts"></span>
           <span class="dojo-name">Kano Martial Arts</span>
           <span class="dojo-loc">Manhattan, NY</span>
         </a>
       </li>
       <li class="dojo">
         <a href="https://krystekjudo.com/" target="_blank" rel="noopener noreferrer">
-          <span class="dojo-badge"><img src="assets/img/krystek.png" alt="Krystek Martial Arts"></span>
+          <span class="dojo-badge"><img src="assets/img/krystek.png" loading="lazy" decoding="async" alt="Krystek Martial Arts"></span>
           <span class="dojo-name">Krystek Martial Arts</span>
           <span class="dojo-loc">Queens, NY</span>
         </a>
       </li>
       <li class="dojo">
         <a href="https://www.thedojonyc.com/" target="_blank" rel="noopener noreferrer">
-          <span class="dojo-badge"><img src="assets/img/thedojo.png" alt="The Dojo"></span>
+          <span class="dojo-badge"><img src="assets/img/thedojo.png" loading="lazy" decoding="async" alt="The Dojo"></span>
           <span class="dojo-name">The Dojo</span>
           <span class="dojo-loc">Brooklyn, NY</span>
         </a>
@@ -431,7 +432,7 @@
   </div>
 </dialog>
 
-<script src="js/main.js?v=20261130-demo"></script>
+<script src="js/main.js?v=20261130-perf"></script>
 <script src="js/header-pill.js?v=20260927b"></script>
 <script src="js/clean-anchors.js?v=20261129a"></script>
 </body>
