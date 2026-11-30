@@ -161,3 +161,31 @@ Two caveats worth knowing:
   (`BEGIN`) rather than the input device (`scroll_to_begin`).
 - `Forged by` is set in caps via `text-transform`, so the markup stays sentence
   case and the styling stays reversible.
+
+## Measuring performance
+
+Use Node 22.19 or later, npm, and an installed Chrome browser. This command
+runs three cold-load mobile [Lighthouse audits](https://github.com/GoogleChrome/lighthouse#using-the-node-cli) with simulated throttling and
+prints median timings, layout shift, transfer bytes, and performance score.
+Non-media transfer bytes are reported separately because autoplay video
+buffering makes the overall transfer count vary between runs.
+It saves an HTML and JSON report for each run, plus `summary.json`, in a new
+temporary directory outside the checkout.
+
+```sh
+node scripts/measure-performance.mjs https://magivision.io/
+node scripts/measure-performance.mjs http://127.0.0.1:8000/ --compare /path/to/baseline/summary.json
+```
+
+Use `--output DIR` to choose a fresh report folder and `--runs 5` for more
+samples. `CHROME_PATH` selects a Chrome executable; `CHROME_FLAGS` overrides
+the default `--headless=new`. Lighthouse is pinned to 13.6.0 and downloaded
+by npm on first use. Run comparisons on the same machine under similar load,
+using the same browser, run count, and Lighthouse settings. For code comparisons,
+serve both revisions locally to avoid mixing hosting changes into the result.
+The comparison refuses mismatched browser versions and audit settings.
+
+These are lab measurements of initial loading. They do not measure scrolling,
+video quality, or real visitors' experience. The browser checks for the ASCII
+optimization separately confirm that its timer pauses offscreen and that
+reduced motion produces a still frame.
