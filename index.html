@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261122a">
+<link rel="stylesheet" href="css/style.css?v=20261129a">
 <link rel="stylesheet" href="css/header-pill.css?v=20261122a">
 </head>
 <body>
@@ -54,7 +54,7 @@
     <a href="#company">company</a>
     <a href="#problem">problem</a>
     <a href="#team">team</a>
-    <a href="#demo">demo</a>
+    <a href="#demo">preview</a>
     <a href="#dojos">dojos</a>
     <a href="#contact">contact</a>
   </nav>
@@ -312,25 +312,30 @@
 
   <section class="demo" id="demo" data-header-tone="ink">
     <div class="demo-head">
-      <span class="card-tag tag-blue">// DEMO</span>
-      <h2>EXPERIENCE MAGI VISION</h2>
-      <p>Start a session in <img class="wm" src="assets/img/magi-wordmark-white.png" alt="magi"> system and watch the state commit as it
-        happens &mdash; grip, kuzushi, the throw. <img class="wm" src="assets/img/magi-wordmark-white.png" alt="magi"> dashboard aggregates what came
-        off the mat and hands back the highlights. Nothing here is staged: it is the build,
-        running.</p>
+      <span class="card-tag tag-blue">// PREVIEW</span>
+      <h2>WE ARE IN STEALTH</h2>
+      <p>Magi Vision is still in stealth. What you see here is the working build, blurred on purpose
+        until we are ready to say more.</p>
     </div>
 
     <div class="demo-frame" id="demo-frame">
       <video class="demo-video" autoplay muted loop playsinline preload="metadata"
-             poster="assets/img/magi-demo-poster.jpg" width="1600" height="900"
-             aria-label="magi running on a monitor beside the mat, analysing a live judo round">
-        <source src="assets/video/magi-demo.mp4" type="video/mp4">
+             poster="assets/img/magi-preview-poster.jpg" width="1920" height="1080"
+             aria-label="A blurred preview of the magi build on a laptop and a phone">
+        <source src="assets/video/magi-preview.mp4" type="video/mp4">
       </video>
       <!-- Opens the demo in #demo-lightbox. The whole frame is the target; the
            chip is the visible cue. -->
-      <button class="demo-expand" id="demo-expand" type="button" aria-haspopup="dialog" aria-label="Watch the demo full screen">
+      <button class="demo-expand" id="demo-expand" type="button" aria-haspopup="dialog" aria-label="Watch the preview full screen">
         <span class="demo-expand-chip" aria-hidden="true">[ &#10530; full screen ]</span>
       </button>
+    </div>
+
+    <div class="demo-raise">
+      <span class="contact-kicker">// PRE-SEED</span>
+      <p>We are raising our pre-seed round. If you are interested and would like to know more about
+        what we are building, get in touch with the founders.</p>
+      <a class="demo-raise-cta" href="#contact">Contact us <span aria-hidden="true">&rarr;</span></a>
     </div>
 
   </section>
@@ -424,12 +429,12 @@
 <!-- The demo, large. Its <video> gets its src only when opened, so the page
      never downloads the clip twice, and it has controls so it can be paused,
      scrubbed, or taken fully full screen from there. -->
-<dialog class="demo-lightbox" id="demo-lightbox" aria-label="magi demo">
+<dialog class="demo-lightbox" id="demo-lightbox" aria-label="magi preview">
   <div class="demo-lightbox-card">
     <button class="bio-close demo-lightbox-close" id="demo-lightbox-close" type="button" aria-label="Close">&times;</button>
     <video class="demo-lightbox-video" id="demo-lightbox-video" muted loop playsinline controls preload="none"
-           poster="assets/img/magi-demo-poster.jpg"
-           aria-label="magi running on a monitor beside the mat, analysing a live judo round"></video>
+           poster="assets/img/magi-preview-poster.jpg"
+           aria-label="A blurred preview of the magi build on a laptop and a phone"></video>
   </div>
 </dialog>
 
