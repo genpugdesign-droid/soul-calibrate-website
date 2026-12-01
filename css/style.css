@@ -302,8 +302,6 @@ a { color: inherit; }
      contrast has already crushed the background to true black, and anything
      multiplied by zero stays zero, so lifting the metal cannot lift the
      background back into view. Put brightness first and the knockout breaks. */
-  /* Touch runs this same chain in pixels instead — see heroMark() in main.js.
-     Change one and change the other, or the phone drifts off colour again. */
   filter: invert(1) hue-rotate(180deg) contrast(1.42) brightness(1.22) saturate(1.12);
   mix-blend-mode: screen;
   transition: transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -2103,9 +2101,12 @@ html.bio-open { overflow: hidden; }
   .deck-section { flex-direction: column; }
 
   .video-bg-wrap {
-    position: relative;
+    position: sticky;
+    top: 0;
     width: 100%;
-    height: 46vh;
+    height: 46svh;
+    z-index: 2;
+    background: var(--bg-alt);
     border-right: none;
     border-bottom: 1px solid var(--border);
   }
@@ -2117,17 +2118,8 @@ html.bio-open { overflow: hidden; }
   .deck-card { position: relative; top: 0; opacity: 1; transform: none; }
 }
 
-/* Mobile: the throw is its own panel at the top of the deck and the cards
-   follow it. (It was briefly a fixed backdrop the cards scrolled over; at 55%
-   under 86%-opaque cards it was effectively invisible — see the 2026-09-23
-   investigation.) The panel geometry itself is in the first max-width: 860px
-   block above: relative, 46vh, full width. */
+/* Keep the scroll-driven throw visible as the mobile cards pass below it. */
 @media (max-width: 860px) {
-  /* The clip is composited by the canvas; the raw <video> stays out of sight
-     so a browser that ignores `screen` never paints its black ground. */
-  .bg-video { opacity: 0; }
-
-  /* keyed still that stands in when nothing decodes; see deckBackdrop() */
   .video-bg-wrap.is-still .bg-still { display: block; }
 
   .cards-col { position: relative; z-index: 1; background: transparent; }
@@ -2448,51 +2440,7 @@ html.demo-open { overflow: hidden; }
   100%    { opacity: 0; transform: translate(-50%, -50%) scale(1); }
 }
 
-/* ── touch: blending is not reliable here ─────────────────────────────────────
-   WebKit drops mix-blend-mode in several compositing situations — notably an
-   element inside a position:fixed ancestor, which is exactly what the deck's
-   video becomes on mobile. The blend silently paints nothing, which is why the
-   throw was missing on phones while working on desktop.
-
-   Both clips are keyed the same way: their ground is crushed to black and the
-   blend makes black contribute nothing. Without the blend the ground is still
-   black, and this page's own ground is #030304 — so dropping the blend and
-   leaning on contrast alone costs almost nothing visually and actually renders. */
-@media (hover: none) {
-  /* Dropping the blend was the wrong fix: without it the keyed-out ground is
-     painted as opaque black, which is the dark rectangle that appeared around
-     both clips. The blend stays; what changes is that on touch the frames are
-     keyed in JS and drawn into a canvas, where black becomes genuinely
-     transparent rather than relying on a blend mode WebKit may ignore. */
-  .hero-stack.is-canvas .hero-mark { opacity: 0; position: absolute; }
-}
-
-/* ── touch: paint the clip through a canvas ───────────────────────────────────
-   Dropping the blend was not enough — the video still did not appear on phones.
-   Compositing a video inside a fixed, blended, filtered stack is the fragile
-   part, so on touch the frames are drawn into a canvas instead and the video
-   element stops painting entirely. A canvas is just pixels: no blend mode, no
-   compositing path to fall through.
-
-   The video stays in the DOM at opacity 0 rather than display:none, because a
-   video that is not rendered may stop decoding — and then there is no frame to
-   draw. */
-.bg-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: none;
-  z-index: 3;          /* above the ascii field (1) and the video it replaces (2) */
-  pointer-events: none;
-}
-.video-bg-wrap.is-canvas .bg-canvas { display: block; }
-.video-bg-wrap.is-canvas .bg-video { opacity: 0; }
-
-/* The touch fallback still. Hidden at EVERY width: it only shows when the
-   touch path adds `is-still` (rule in the max-width: 860px block). Declared
-   inside that block alone it rendered as an ordinary inline image on desktop —
-   a second, static copy of the throw under the live one (2026-09-23). */
+/* Still fallbacks are shown only when touch playback is blocked. */
 .bg-still {
   display: none;
   position: absolute;
@@ -2503,23 +2451,8 @@ html.demo-open { overflow: hidden; }
   z-index: 3;
   pointer-events: none;
 }
-
-.hero-mark-canvas {
-  display: none;
-  width: 100%;
-  height: auto;
-  pointer-events: none;
-}
-/* Keyed on the class JS adds, not on a media query: a bare .hero-mark-canvas
-   rule declared later in the file would otherwise win on order and keep the
-   canvas hidden — which is exactly what happened the first time. */
-.hero-stack.is-canvas .hero-mark-canvas { display: block; }
-
-/* Touch: the raw video is hidden from the first tick (is-touch), the canvas
-   shows once a frame is keyed (is-canvas), and the still only when neither
-   has produced a mark (is-still). Hidden at every width by default. */
-.hero-stack.is-touch .hero-mark { opacity: 0; position: absolute; }
 .hero-mark-still { display: none; width: 100%; height: auto; pointer-events: none; }
+.hero-stack.is-still .hero-mark { opacity: 0; position: absolute; }
 .hero-stack.is-still .hero-mark-still { display: block; }
 
 /* ── mobile: one spacing between every card ───────────────────────────────────

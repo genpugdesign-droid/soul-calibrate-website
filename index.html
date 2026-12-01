@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/fonts/Unbounded-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=20261130-perf">
+<link rel="stylesheet" href="css/style.css?v=20261130-scroll">
 <link rel="stylesheet" href="css/header-pill.css?v=20261122a">
 </head>
 <body>
@@ -105,11 +105,7 @@
              preload="auto" aria-hidden="true" width="2880" height="1080">
         <source src="assets/video/magi-liquid-metal.mp4" type="video/mp4">
       </video>
-      <!-- Touch only: the frames are keyed and drawn here instead, because the
-           CSS knockout depends on mix-blend-mode. See keyedCanvas() in main.js. -->
-      <canvas class="hero-mark-canvas" id="hero-mark-canvas" aria-hidden="true"></canvas>
-      <!-- Touch fallback: a pre-keyed still of the mark, shown only if the clip
-           never yields a usable frame. See heroMark() in main.js. -->
+      <!-- Fallback when a touch browser blocks playback. -->
       <img class="hero-mark-still" src="assets/img/magi-mark-still.webp" alt="" aria-hidden="true" width="1440" height="540">
     </h1>
 
@@ -149,12 +145,7 @@
       <video class="bg-video" id="bg-video" muted playsinline preload="auto">
         <source src="assets/video/throw_asset_no_bg.mp4" type="video/mp4">
       </video>
-      <!-- Every device: the video element is painted into this canvas instead
-           of being composited itself, because `screen` let the ascii field show
-           through the clip's dark areas. See deckBackdrop() in main.js. -->
-      <canvas class="bg-canvas" id="bg-canvas" aria-hidden="true"></canvas>
-      <!-- Touch fallback: a keyed still of the throw, shown only if the clip
-           never decodes (Low Power Mode, Data Saver). See deckBackdrop(). -->
+      <!-- Fallback until a touch gesture permits decoding. -->
       <img class="bg-still" src="assets/img/throw-still.webp" alt="" aria-hidden="true" loading="lazy">
       <button class="deck-toggle" id="deck-toggle" type="button" aria-expanded="true" aria-controls="cards-col">[ &raquo; ]</button>
       <div class="video-cursor" id="video-cursor" aria-hidden="true">UCHI-MATA!</div>
@@ -432,7 +423,7 @@
   </div>
 </dialog>
 
-<script src="js/main.js?v=20261130-perf"></script>
+<script src="js/main.js?v=20261130-scroll"></script>
 <script src="js/header-pill.js?v=20260927b"></script>
 <script src="js/clean-anchors.js?v=20261129a"></script>
 </body>
