@@ -100,6 +100,7 @@ asciiReducedMotion.addEventListener('change', updateAsciiAnimation);
 // video.currentTime. The ascii-static layer stays running behind it — only
 // the "NO SIGNAL" text is dismissed once real footage is ready.
 const deckSection = document.getElementById('deck');
+const throwScene = document.getElementById('throw-scene');
 const video = document.getElementById('bg-video');
 // Touch browsers need an initial playback to unlock scroll-driven decoding.
 const TOUCH_DECK = !window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -123,7 +124,8 @@ if (video.readyState >= HTMLMediaElement.HAVE_METADATA) markVideoReady();
 function scrubVideo() {
   if (!videoReady || video.seeking) return;
 
-  const rect = deckSection.getBoundingClientRect();
+  const region = window.matchMedia('(max-width: 860px)').matches ? throwScene : deckSection;
+  const rect = region.getBoundingClientRect();
   const total = rect.height - window.innerHeight;
   const scrolled = Math.min(Math.max(-rect.top, 0), total);
   const progress = total > 0 ? scrolled / total : 0;
