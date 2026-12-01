@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/fonts/Unbounded-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=20261130-scroll">
+<link rel="stylesheet" href="css/style.css?v=20261130-scene">
 <link rel="stylesheet" href="css/header-pill.css?v=20261122a">
 </head>
 <body>
@@ -141,21 +141,24 @@
 
   <section class="deck-section" id="deck" data-header-tone="blue">
 
-    <div class="video-bg-wrap" id="video-bg-wrap">
-      <video class="bg-video" id="bg-video" muted playsinline preload="auto">
-        <source src="assets/video/throw_asset_no_bg.mp4" type="video/mp4">
-      </video>
-      <!-- Fallback until a touch gesture permits decoding. -->
-      <img class="bg-still" src="assets/img/throw-still.webp" alt="" aria-hidden="true" loading="lazy">
-      <button class="deck-toggle" id="deck-toggle" type="button" aria-expanded="true" aria-controls="cards-col">[ &raquo; ]</button>
-      <div class="video-cursor" id="video-cursor" aria-hidden="true">UCHI-MATA!</div>
-      <div class="video-placeholder" id="video-placeholder">
-        <pre class="ascii-static" id="ascii-static" aria-hidden="true"></pre>
-        <div class="signal-box">
-          <span class="placeholder-label">[ NO SIGNAL ]</span>
-          <span class="placeholder-sub">video placeholder // scroll to scrub once footage is added</span>
+    <div class="throw-scene" id="throw-scene">
+      <div class="video-bg-wrap" id="video-bg-wrap">
+        <video class="bg-video" id="bg-video" muted playsinline preload="auto">
+          <source src="assets/video/throw_asset_no_bg.mp4" type="video/mp4">
+        </video>
+        <!-- Fallback until a touch gesture permits decoding. -->
+        <img class="bg-still" src="assets/img/throw-still.webp" alt="" aria-hidden="true" loading="lazy">
+        <button class="deck-toggle" id="deck-toggle" type="button" aria-expanded="true" aria-controls="cards-col">[ &raquo; ]</button>
+        <div class="video-cursor" id="video-cursor" aria-hidden="true">UCHI-MATA!</div>
+        <div class="video-placeholder" id="video-placeholder">
+          <pre class="ascii-static" id="ascii-static" aria-hidden="true"></pre>
+          <div class="signal-box">
+            <span class="placeholder-label">[ NO SIGNAL ]</span>
+            <span class="placeholder-sub">video placeholder // scroll to scrub once footage is added</span>
+          </div>
         </div>
       </div>
+
     </div>
 
     <div class="cards-col" id="cards-col">
@@ -423,7 +426,7 @@
   </div>
 </dialog>
 
-<script src="js/main.js?v=20261130-scroll"></script>
+<script src="js/main.js?v=20261130-scene"></script>
 <script src="js/header-pill.js?v=20260927b"></script>
 <script src="js/clean-anchors.js?v=20261129a"></script>
 </body>
