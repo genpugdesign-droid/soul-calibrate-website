@@ -582,15 +582,6 @@ if (deckToggle) {
   }
 
   const home = document.getElementById('demo-home');
-  // Begin playback before the demo reaches the viewport, leaving the initial
-  // connection free for the hero and scroll-driven throw.
-  const demoLoadObserver = new IntersectionObserver((entries) => {
-    if (!entries.some(entry => entry.isIntersecting)) return;
-    video.autoplay = true;
-    video.play().catch(() => {});
-    demoLoadObserver.disconnect();
-  }, { rootMargin: '2000px 0px' });
-  demoLoadObserver.observe(home);
   const trigger = document.getElementById('demo-expand');
   const dialog = document.getElementById('demo-lightbox');
   const expanded = document.getElementById('demo-expanded');
